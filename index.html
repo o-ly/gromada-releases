@@ -57,6 +57,15 @@
   .primary .go { margin-left: auto; font-size: 22px; color: var(--accent-soft); }
   .primary[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 
+  .notice {
+    display: grid; grid-template-columns: 28px 1fr; gap: 12px; max-width: 520px;
+    padding: 16px 18px; margin: 0 0 20px; border-radius: var(--radius);
+    background: var(--paper-2); border-left: 3px solid var(--accent);
+  }
+  .notice iconify-icon { font-size: 24px; color: var(--accent); margin-top: 1px; }
+  .notice b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .notice p { margin: 0; color: var(--muted); font-size: 14px; }
+
   h2 { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 56px 0 10px; }
   .list { border-top: 1px solid var(--line); }
   .row {
@@ -101,6 +110,14 @@
   <h1 class="reveal">Громада</h1>
   <p class="lead reveal">Списки членів, хрещення, дні народження і квартальні звіти. Дані зберігаються лише на вашому комп’ютері.</p>
 
+  <div class="notice reveal">
+    <iconify-icon icon="ph:seal-check-bold"></iconify-icon>
+    <div>
+      <b>Використання погоджується з адміністрацією конференції</b>
+      <p>Застосунок не створює базу громади. Базу даних вашої громади надсилає адміністратор або секретар конференції. Без неї застосунок працювати не буде.</p>
+    </div>
+  </div>
+
   <a id="primary" class="primary reveal" href="#all" aria-disabled="true">
     <iconify-icon id="primary-icon" icon="ph:download-simple-bold"></iconify-icon>
     <div>
@@ -123,6 +140,16 @@
     <div>
       <h3><iconify-icon icon="ph:windows-logo-bold"></iconify-icon> Windows</h3>
       <p>Запустіть інсталятор. Якщо з’явиться вікно SmartScreen, натисніть «Докладніше» → «Виконати в будь-якому разі». Портативна версія працює без встановлення, з флешки.</p>
+    </div>
+  </div>
+
+  <h2>Після встановлення</h2>
+  <div class="notes">
+    <div>
+      <p>Збережіть файл бази, отриманий від адміністратора або секретаря конференції, у надійному місці на комп’ютері. Під час першого запуску вкажіть цей файл і пароль, який вам повідомили.</p>
+    </div>
+    <div>
+      <p>Не передавайте базу і пароль стороннім людям: у ній особисті дані членів церкви. Якщо базу втрачено або потрібна нова, зверніться до конференції.</p>
     </div>
   </div>
 
