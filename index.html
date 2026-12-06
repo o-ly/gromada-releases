@@ -173,8 +173,10 @@ function isAppleSilicon() {
   } catch { return true }
 }
 
-fetch(API, { headers: { Accept: 'application/vnd.github+json' } })
-  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+const load = url => fetch(url, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status))
+
+load('release.json')
+  .catch(() => load(API))
   .then(rel => {
     const version = rel.tag_name.replace(/^v/, '')
     document.getElementById('version').textContent = '· ' + version

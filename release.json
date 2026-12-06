@@ -1,0 +1,25 @@
+{
+ "tag_name": "v1.0.4",
+ "assets": [
+  {
+   "name": "Gromada_1.0.4_aarch64.dmg",
+   "size": 8892537,
+   "browser_download_url": "https://github.com/o-ly/gromada-releases/releases/download/v1.0.4/Gromada_1.0.4_aarch64.dmg"
+  },
+  {
+   "name": "Gromada_1.0.4_x64-portable.zip",
+   "size": 7625171,
+   "browser_download_url": "https://github.com/o-ly/gromada-releases/releases/download/v1.0.4/Gromada_1.0.4_x64-portable.zip"
+  },
+  {
+   "name": "Gromada_1.0.4_x64-setup.exe",
+   "size": 5521916,
+   "browser_download_url": "https://github.com/o-ly/gromada-releases/releases/download/v1.0.4/Gromada_1.0.4_x64-setup.exe"
+  },
+  {
+   "name": "Gromada_1.0.4_x64.dmg",
+   "size": 8718363,
+   "browser_download_url": "https://github.com/o-ly/gromada-releases/releases/download/v1.0.4/Gromada_1.0.4_x64.dmg"
+  }
+ ]
+}
