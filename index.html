@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Громада — завантажити</title>
+<meta name="description" content="Громада — облік членів церкви. Завантажте для macOS або Windows.">
+<meta property="og:title" content="Громада — облік членів церкви">
+<meta property="og:description" content="Завантажте застосунок для macOS або Windows.">
+<meta property="og:image" content="https://o-ly.github.io/gromada-releases/assets/icon.png">
+<link rel="icon" href="assets/icon.png">
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
+<style>
+  :root {
+    --paper: #F4F0E6;
+    --paper-2: #EAE4D5;
+    --ink: #17202E;
+    --muted: #5B6472;
+    --line: rgba(23,32,46,.14);
+    --accent: #2F6B3A;
+    --accent-soft: #C7E3A8;
+    --radius: 18px;
+    --ease: cubic-bezier(.2,.8,.2,1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100dvh; background: var(--paper); color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 880px; margin: 0 auto; padding: max(40px, env(safe-area-inset-top)) 20px 64px; }
+
+  header { display: flex; align-items: center; gap: 14px; }
+  header img { width: 56px; height: 56px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin: 0; }
+  .org { color: var(--muted); font-size: 14px; }
+
+  h1 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: clamp(72px, 17vw, 168px); line-height: .88; letter-spacing: -.045em;
+    font-weight: 600; margin: 48px 0 18px;
+  }
+  .lead { color: var(--muted); font-size: 19px; max-width: 34ch; margin: 0 0 40px; }
+
+  .primary {
+    display: flex; align-items: center; gap: 16px; text-decoration: none;
+    background: var(--ink); color: var(--paper); border-radius: var(--radius);
+    padding: 20px 24px; font-weight: 700; font-size: 18px; max-width: 520px;
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+    box-shadow: 0 18px 40px -22px rgba(23,32,46,.7);
+  }
+  .primary:hover { transform: translateY(-2px); box-shadow: 0 24px 50px -22px rgba(23,32,46,.8); }
+  .primary:active { transform: scale(.985); }
+  .primary iconify-icon { font-size: 30px; }
+  .primary small { display: block; font-weight: 500; font-size: 13px; opacity: .65; }
+  .primary .go { margin-left: auto; font-size: 22px; color: var(--accent-soft); }
+  .primary[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+
+  h2 { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 56px 0 10px; }
+  .list { border-top: 1px solid var(--line); }
+  .row {
+    display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 14px;
+    padding: 16px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit;
+    transition: background .2s var(--ease), padding .2s var(--ease);
+  }
+  a.row:hover { background: var(--paper-2); padding-left: 12px; }
+  .row .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--paper-2); font-size: 22px; }
+  .row.current .ico { background: var(--accent); color: #fff; }
+  .row b { display: block; font-size: 16px; }
+  .row span { color: var(--muted); font-size: 14px; }
+  .row .cta { font-size: 14px; font-weight: 700; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 8px; }
+  .notes h3 { font-size: 16px; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+  .notes p { margin: 0; color: var(--muted); font-size: 14px; }
+  .notes code { background: var(--paper-2); padding: 2px 6px; border-radius: 6px; font-size: 12.5px; color: var(--ink); word-break: break-all; }
+
+  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  footer a { color: var(--muted); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(14px); animation: in .8s var(--ease) forwards; }
+    .reveal:nth-child(2) { animation-delay: .06s } .reveal:nth-child(3) { animation-delay: .12s }
+    .reveal:nth-child(4) { animation-delay: .18s } .reveal:nth-child(5) { animation-delay: .24s }
+    @keyframes in { to { opacity: 1; transform: none; } }
+  }
+  @media (max-width: 640px) { .notes { grid-template-columns: 1fr; } .row span { font-size: 13px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="reveal">
+    <img src="assets/icon.png" alt="">
+    <div>
+      <p class="eyebrow">Облік членів церкви</p>
+      <div class="org">Центральна конференція АСД</div>
+    </div>
+  </header>
+
+  <h1 class="reveal">Громада</h1>
+  <p class="lead reveal">Списки членів, хрещення, дні народження і квартальні звіти. Дані зберігаються лише на вашому комп’ютері.</p>
+
+  <a id="primary" class="primary reveal" href="#all" aria-disabled="true">
+    <iconify-icon id="primary-icon" icon="ph:download-simple-bold"></iconify-icon>
+    <div>
+      <span id="primary-label">Завантаження…</span>
+      <small id="primary-sub">Перевіряємо останню версію</small>
+    </div>
+    <iconify-icon class="go" icon="ph:arrow-down-bold"></iconify-icon>
+  </a>
+
+  <h2 id="all">Усі версії <span id="version"></span></h2>
+  <div class="list" id="list"></div>
+
+  <h2>Перше встановлення</h2>
+  <div class="notes">
+    <div>
+      <h3><iconify-icon icon="ph:apple-logo-bold"></iconify-icon> macOS</h3>
+      <p>Відкрийте .dmg і перетягніть «Громада» в «Програми». Якщо macOS не дає відкрити: Системні параметри → Конфіденційність і безпека → «Все одно відкрити». Або в Терміналі:
+        <code>xattr -cr /Applications/Громада.app</code></p>
+    </div>
+    <div>
+      <h3><iconify-icon icon="ph:windows-logo-bold"></iconify-icon> Windows</h3>
+      <p>Запустіть інсталятор. Якщо з’явиться вікно SmartScreen, натисніть «Докладніше» → «Виконати в будь-якому разі». Портативна версія працює без встановлення, з флешки.</p>
+    </div>
+  </div>
+
+  <h2>Оновлення</h2>
+  <div class="notes">
+    <div>
+      <p>Починаючи з версії 1.0.5 застосунок сам перевіряє оновлення під час запуску і пропонує встановити їх одним натисканням. Ваша база даних при цьому не змінюється.</p>
+    </div>
+    <div>
+      <p>Якщо у вас версія 1.0.4 або старіша, один раз встановіть нову версію з цієї сторінки поверх старої.</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>Громада <span id="foot-version"></span></span>
+    <a href="https://github.com/o-ly/gromada-releases/releases">Історія версій</a>
+  </footer>
+</main>
+
+<script>
+const API = 'https://api.github.com/repos/o-ly/gromada-releases/releases/latest'
+
+const ua = navigator.userAgent
+const os = /Mac/i.test(ua) ? 'mac' : /Win/i.test(ua) ? 'win' : /Linux/i.test(ua) ? 'linux' : 'other'
+
+const fmtSize = b => (b / 1048576).toFixed(1).replace('.', ',') + ' МБ'
+
+function describe(a) {
+  const n = a.name
+  if (n.endsWith('.sig') || n.endsWith('.json') || n.endsWith('.tar.gz')) return null
+  if (n.endsWith('.dmg')) {
+    if (/universal/.test(n)) return { os: 'mac', icon: 'ph:apple-logo-bold', title: 'macOS', sub: 'Apple Silicon та Intel', order: 1 }
+    if (/aarch64|arm64/.test(n)) return { os: 'mac', icon: 'ph:apple-logo-bold', title: 'macOS — Apple Silicon', sub: 'M1, M2, M3, M4', order: 1 }
+    return { os: 'mac', icon: 'ph:apple-logo-bold', title: 'macOS — Intel', sub: 'Mac з процесором Intel', order: 2 }
+  }
+  if (/setup\.exe$/.test(n)) return { os: 'win', icon: 'ph:windows-logo-bold', title: 'Windows — інсталятор', sub: 'Windows 10 / 11, 64-біт', order: 3 }
+  if (/portable.*\.zip$/.test(n)) return { os: 'win', icon: 'ph:usb-bold', title: 'Windows — портативна', sub: 'Без встановлення', order: 4 }
+  if (n.endsWith('.AppImage')) return { os: 'linux', icon: 'ph:linux-logo-bold', title: 'Linux — AppImage', sub: 'Будь-який дистрибутив', order: 5 }
+  if (n.endsWith('.deb')) return { os: 'linux', icon: 'ph:linux-logo-bold', title: 'Linux — .deb', sub: 'Ubuntu, Debian', order: 6 }
+  return null
+}
+
+function isAppleSilicon() {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl')
+    const r = gl && gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL)
+    return /Apple M|Apple GPU/i.test(r || '')
+  } catch { return true }
+}
+
+fetch(API, { headers: { Accept: 'application/vnd.github+json' } })
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(rel => {
+    const version = rel.tag_name.replace(/^v/, '')
+    document.getElementById('version').textContent = '· ' + version
+    document.getElementById('foot-version').textContent = version
+
+    const items = rel.assets.map(a => ({ a, d: describe(a) })).filter(x => x.d).sort((x, y) => x.d.order - y.d.order)
+
+    let best = items.find(x => x.d.os === os)
+    if (os === 'mac') {
+      const arm = isAppleSilicon()
+      best = items.find(x => /universal/.test(x.a.name)) ||
+             items.find(x => x.d.os === 'mac' && (arm ? /aarch64|arm64/ : /x64|x86_64/).test(x.a.name)) || best
+    }
+
+    document.getElementById('list').innerHTML = items.map(({ a, d }) => `
+      <a class="row${best && best.a === a ? ' current' : ''}" href="${a.browser_download_url}">
+        <div class="ico"><iconify-icon icon="${d.icon}"></iconify-icon></div>
+        <div><b>${d.title}</b><span>${d.sub} · ${fmtSize(a.size)}</span></div>
+        <span class="cta">Завантажити <iconify-icon icon="ph:download-simple-bold"></iconify-icon></span>
+      </a>`).join('')
+
+    const p = document.getElementById('primary')
+    if (best) {
+      p.href = best.a.browser_download_url
+      p.removeAttribute('aria-disabled')
+      document.getElementById('primary-icon').setAttribute('icon', best.d.icon)
+      document.getElementById('primary-label').textContent = 'Завантажити для ' + best.d.title.replace(' — ', ' · ')
+      document.getElementById('primary-sub').textContent = 'Версія ' + version + ' · ' + fmtSize(best.a.size)
+    } else {
+      p.removeAttribute('aria-disabled')
+      document.getElementById('primary-label').textContent = 'Оберіть версію нижче'
+      document.getElementById('primary-sub').textContent = 'Версія ' + version
+    }
+  })
+  .catch(() => {
+    const p = document.getElementById('primary')
+    p.href = 'https://github.com/o-ly/gromada-releases/releases/latest'
+    p.removeAttribute('aria-disabled')
+    document.getElementById('primary-label').textContent = 'Відкрити сторінку релізів'
+    document.getElementById('primary-sub').textContent = 'Не вдалося отримати список версій'
+  })
+</script>
+</body>
+</html>
